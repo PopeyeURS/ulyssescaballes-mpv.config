@@ -70,8 +70,9 @@ This ensures smoother playback while preserving visual detail and stability.
 - [Script Suite](#script-suite)  
 - [Installation](#installation)  
 - [Common Toggles & Beginner Notes](#common-toggles--beginner-notes)  
-- [Optional Add-ons](#optional-add-ons)  
+- [Optional Add-ons](#optional-add-ons)   
 - [MPV + YouTube Integration](#mpv--youtube-integration)  
+- [Support](#Support)  
 - [Philosophy](#philosophy)  
 - [Repo Hygiene](#repo-hygiene)  
 - [Final Word](#final-word)  
@@ -317,6 +318,12 @@ Instructions on how to enable MPV to directly open and play YouTube streams from
 "C:/Users/<user_name>/AppData/Roaming/MPV/***ytdlProtocol.bat***".  
 6. Right click "***ytdlProtocol.bat***", then "***Run as Administrator***" once.  
 7. Open YouTube in your Firefox-based browser, right-click on the video stream of your choice. From the context menu, scroll down and select "***Play link in MPV***". If prompted, check the box labeled "***Always allow this extension to open ytdl links***" and then click "***Open Link***". MPV will instantly play the selected YouTube video stream directly with the best audio and video quality playback. Sit back, relax, and enjoy a smooth, immersive viewing experience every time.  
+
+---
+
+### Support  
+
+If this configuration served you well, consider [buying me a coffee](https://www.buymeacoffee.com/87g4t2w2v8k).  
 
 ---
 
