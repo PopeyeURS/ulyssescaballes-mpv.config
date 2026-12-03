@@ -323,7 +323,7 @@ Instructions on how to enable MPV to directly open and play YouTube streams from
 
 ### Support  
 
-If this configuration served you well, consider [![Buy Me A Coffee](https://img.shields.io/badge/Buy%20Me%20A%20Coffee-ff813f?style=for-the-badge&logo=buymeacoffee&logoColor=white)](https://www.buymeacoffee.com/87g4t2w2v8k)  
+If this configuration served you well, consider <script type="text/javascript" src="https://cdnjs.buymeacoffee.com/1.0.0/button.prod.min.js" data-name="bmc-button" data-slug="87g4t2w2v8k" data-color="#FF5F5F" data-emoji=""  data-font="Cookie" data-text="Buy me a coffee" data-outline-color="#000000" data-font-color="#ffffff" data-coffee-color="#FFDD00" ></script>  
 
 ---
 
