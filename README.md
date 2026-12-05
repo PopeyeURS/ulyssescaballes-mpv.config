@@ -325,15 +325,19 @@ Instructions on how to enable MPV to directly open and play YouTube streams from
 
 ### Support  
 
+<div style="text-align: center; margin: 30px 0;">
+
 If this configuration served you well, consider...
 
-<div style="display: inline-flex; gap: 12px; align-items: center;">
+<div style="display: inline-flex; gap: 12px; align-items: center; justify-content: center;">
   <a href="https://www.buymeacoffee.com/87g4t2w2v8k" target="_blank">
     <img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" style="height: 60px !important; width: 217px !important;">
   </a>
   <a href="https://www.buymeacoffee.com/87g4t2w2v8k" target="_blank">
     <img src="images/qr-code.png" alt="Support me" width="150">
   </a>
+</div>
+
 </div>
 
 ---
