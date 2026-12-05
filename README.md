@@ -323,7 +323,7 @@ Instructions on how to enable MPV to directly open and play YouTube streams from
 
 ### Support  
 
-<div style="text-align: center; margin: 30px 0;">
+<div style="text-align: center;">
 
 If this configuration served you well, consider...
 
