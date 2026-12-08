@@ -279,7 +279,7 @@ gpu-api=vulkan
 
 15. Double-click any media file and MPV will instantly play it, or play CDs, DVDs, and Blu-ray discs with maximum audio and video quality playback, each time, all the time. Sit back, relax, and enjoy a seamless viewing and listening experience.  
 16. Regularly check for MPV updates by right-clicking ***updater.bat*** and selecting ***Run as administrator***. If an update is available, it will be downloaded and installed automatically.
-17. For your convenience, you may create a ***shortcut*** of ***updater.bat*** on your desktop. Right click ***updater.bat***, from the context menu, scroll down and select "***Send to →***", "***Desktop (Create shortcut)***".  
+17. For your convenience, you may create a ***shortcut*** of ***updater.bat*** on your desktop. Right click ***updater.bat***, from the context menu, scroll down and select "***Send to →***", and then finally select "***Desktop (Create shortcut)***".  
 
 ---
 
