@@ -10,7 +10,7 @@
       src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png"
       alt="Buy Me a Coffee"
       width="150"
-      height="45">
+      height="38">
   </a>
 </p>
 
