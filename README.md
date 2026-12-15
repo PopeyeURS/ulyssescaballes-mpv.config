@@ -2,6 +2,11 @@
 
 <p align="center"><b>Ulysses RS Caballes - MPV Cinema Config</b></p>
 <p align="center">
+  <a href="https://www.buymeacoffee.com/87g4t2w2v8k">
+    <img src="https://img.shields.io/badge/☕-Buy%20Me%20a%20Coffee-yellow?style=for-the-badge" />
+  </a>
+</p>
+<p align="center">
   <em>A handcrafted cinema engine for MPV.</em><br>
   <em>Uniting neural upscaling, HDR tone mapping, and immersive 3D spatial audio.</em><br>
   <em>Built for precision. Tuned for immersion. Crafted for cinephiles.</em>
@@ -326,7 +331,7 @@ Instructions on how to enable MPV to directly open and play YouTube streams from
 
 <div style="text-align: center;">
 
-If this configuration served you well, consider...
+If this project has been useful to you and you'd like to support its continued maintenance, testing, and documentation, you can do so here:
 
 <div style="display: inline-flex; gap: 12px; align-items: center; justify-content: center;">
   <a href="https://www.buymeacoffee.com/87g4t2w2v8k" target="_blank">
@@ -336,6 +341,8 @@ If this configuration served you well, consider...
     <img src="images/qr-code.png" alt="Support me" width="150">
   </a>
 </div>
+
+Support is completely optional. The project will remain free and open source under GPLv3.
 
 </div>
 
