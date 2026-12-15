@@ -1,7 +1,19 @@
 <p align="center" id="top">||||⚓</p>
 
-<p align="center"><b>Ulysses RS Caballes - MPV Cinema Config</b></p>
-<a href="https://www.buymeacoffee.com/87g4t2w2v8k" target="_blank"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" style="height: 60px !important;width: 217px !important;" ></a>
+<p align="center">
+  <b>Ulysses RS Caballes - MPV Cinema Config</b>
+</p>
+
+<p align="center">
+  <a href="https://www.buymeacoffee.com/87g4t2w2v8k">
+    <img
+      src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png"
+      alt="Buy Me a Coffee"
+      width="217"
+      height="60">
+  </a>
+</p>
+
 <p align="center">
   <em>A handcrafted cinema engine for MPV.</em><br>
   <em>Uniting neural upscaling, HDR tone mapping, and immersive 3D spatial audio.</em><br>
