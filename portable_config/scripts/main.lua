@@ -3,7 +3,7 @@ local msg_duration = 3
 local current_mode = "none"
 
 -- ======
--- Version 45.0 - ULTIMATE PREMIUM PLATINUM REFERENCE BUILD - 🔊 ⚠️DO NOT MODIFY⚠️ 🔊
+-- Version 45.0 - ULTIMATE PREMIUM PLATINUM REFERENCE BUILD - 🔊 ⚠️PLEASE DO NOT MODIFY⚠️ 🔊
 -- Created for MPV by Ulysses RS Caballes
 -- 20260914 150439LT
 -- ======
