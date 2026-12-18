@@ -156,6 +156,8 @@ This clip was rendered and played with this configuration, showcasing HEVC Main 
 
 5. **Depth Reality Boost - perceptual depth cues without halos**  
 
+6. **Vibrant Life - color richness and visual depth enhancement**  
+
 ---
 
 ## Audio Pipeline
@@ -281,7 +283,9 @@ Download ***mpv-x86_64-v3 (Zhongfly builds)***:
         ├── CuNNy-8x32-DS.glsl
         ├── SSim\
         ├── Adaptive_sharpen\
-        └── Depth_reality_boost\
+        ├── Depth_reality_boost\
+        └── Vibrant-life\
+
 ```
 
 14. The configuration is designed around Vulkan rendering. Ensure MPV is configured to use Vulkan:  
