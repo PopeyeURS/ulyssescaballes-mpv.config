@@ -1,61 +1,132 @@
 // Vibrant Life 1.0
-// Conservative SDR Output Edition - Version 1.0
-// 20261218 162733LT
+// Refined SDR Output Edition - Version 2.0
+// ⚠️ PLEASE DO NOT MODIFY ⚠️
 // Created for MPV by: Ulysses RS Caballes
+// 20261219 221843LT
 
 //!HOOK PREOUTPUT
 //!BIND HOOKED
 //!DESC vibrant_life
 
-#define VL_VIBRANCE 0.14
-#define VL_SATURATION 0.025
-#define VL_MUTED_START 0.08
-#define VL_MUTED_END 0.72
+// Enhancement strength
+#define VL_VIBRANCE      0.10
+#define VL_SATURATION    0.015
+
+// Adaptive vibrance range
+#define VL_MUTED_START   0.08
+#define VL_MUTED_END     0.72
+
+// Maximum permitted saturation scaling
+#define VL_MAX_GAIN      1.115
+
+// Near-neutral protection
+#define VL_NEUTRAL_EPS   0.004
+
+// Rec.709 RGB weighting
+#define VL_LR            0.2126
+#define VL_LG            0.7152
+#define VL_LB            0.0722
 
 vec4 hook()
 {
     vec4 src = HOOKED_texOff(0);
     vec3 rgb = src.rgb;
 
-    // Only operate on ordinary normalized display output.
-    // This does NOT identify SDR/PQ/HLG; correct SDR output is a prerequisite.
+    // Only process normalized, finite RGB values.
+    if (any(isnan(rgb)) || any(isinf(rgb)))
+        return src;
+
     if (any(lessThan(rgb, vec3(0.0))) ||
         any(greaterThan(rgb, vec3(1.0))))
         return src;
 
-    // Neutral axis in encoded output RGB. This is deliberately not
-    // described as physical luminance or perceptually uniform lightness.
-    float neutral = (rgb.r + rgb.g + rgb.b) / 3.0;
-    vec3 delta = rgb - vec3(neutral);
-    float spread = max(max(rgb.r, rgb.g), rgb.b) -
-                   min(min(rgb.r, rgb.g), rgb.b);
+    // Rec.709 weighted RGB reference.
+    // For encoded SDR, this is not physical luminance.
+    float lum = dot(
+        rgb,
+        vec3(VL_LR, VL_LG, VL_LB)
+    );
 
-    // Never colorize neutral pixels.
-    if (spread < 0.000001)
+    // Chromatic deviation from the weighted neutral axis
+    vec3 delta = rgb - vec3(lum);
+
+    // RGB channel spread
+    float maximum = max(max(rgb.r, rgb.g), rgb.b);
+    float minimum = min(min(rgb.r, rgb.g), rgb.b);
+    float spread = maximum - minimum;
+
+    // Preserve neutral and nearly neutral colors
+    float neutral_gate = smoothstep(
+        VL_NEUTRAL_EPS,
+        VL_NEUTRAL_EPS * 2.0,
+        spread
+    );
+
+    if (neutral_gate <= 0.0)
         return src;
 
-    // Boost subdued colors more than highly saturated colors.
-    float muted = 1.0 - smoothstep(VL_MUTED_START, VL_MUTED_END, spread);
+    // Prefer enhancement of subdued colors
+    float muted = 1.0 - smoothstep(
+        VL_MUTED_START,
+        VL_MUTED_END,
+        spread
+    );
 
-    // Fade out enhancement near black and bright white.
-    float midtone = smoothstep(0.05, 0.20, neutral) *
-                    (1.0 - smoothstep(0.82, 0.98, neutral));
+    // Reduce enhancement in dark shadows
+    float shadow_protection = smoothstep(
+        0.10,
+        0.28,
+        lum
+    );
 
-    float wanted = 1.0 + midtone *
-                   (VL_SATURATION + VL_VIBRANCE * muted);
+    // Reduce enhancement in bright highlights
+    float highlight_protection = 1.0 - smoothstep(
+        0.72,
+        0.94,
+        lum
+    );
 
-    // Exact scale constraint along this RGB-neutral axis:
-    // ensures no encoded channel exceeds [0, 1] before clamping.
+    // Combined tonal protection
+    float tonal_weight =
+        shadow_protection *
+        highlight_protection;
+
+    // Calculate desired adaptive enhancement
+    float wanted = 1.0 +
+        neutral_gate *
+        tonal_weight *
+        (VL_SATURATION + VL_VIBRANCE * muted);
+
+    // Prevent RGB values from leaving [0,1]
     float safe = wanted;
-    for (int i = 0; i < 3; i++)
-    {
-        if (delta[i] > 0.0)
-            safe = min(safe, (1.0 - neutral) / delta[i]);
-        else if (delta[i] < 0.0)
-            safe = min(safe, neutral / (-delta[i]));
-    }
 
-    vec3 result = clamp(vec3(neutral) + max(1.0, safe) * delta,
-                        vec3(0.0), vec3(1.0));
+    if (delta.r > 0.0)
+        safe = min(safe, (1.0 - lum) / delta.r);
+    else if (delta.r < 0.0)
+        safe = min(safe, lum / -delta.r);
+
+    if (delta.g > 0.0)
+        safe = min(safe, (1.0 - lum) / delta.g);
+    else if (delta.g < 0.0)
+        safe = min(safe, lum / -delta.g);
+
+    if (delta.b > 0.0)
+        safe = min(safe, (1.0 - lum) / delta.b);
+    else if (delta.b < 0.0)
+        safe = min(safe, lum / -delta.b);
+
+    // Final bounded saturation gain
+    float gain = clamp(
+        safe,
+        1.0,
+        VL_MAX_GAIN
+    );
+
+    // Preserve weighted RGB reference
+    vec3 result = vec3(lum) + gain * delta;
+
+    // Numerical safety
+    result = clamp(result, vec3(0.0), vec3(1.0));
+
     return vec4(result, src.a);
 }
