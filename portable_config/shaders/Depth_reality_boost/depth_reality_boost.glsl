@@ -1,6 +1,6 @@
 // Depth Reality Boost
-// The ULTIMATE - Platinum Reference Standard - Version 7.0
-// 20260515 072849LT — Synced with Adaptive Sharpen 1.1
+// The ULTIMATE - Platinum Reference Standard - Version 8.0
+// 20261221 141616LT — Synced with Adaptive Sharpen 1.1
 // Created for MPV by: Ulysses RS Caballes
 
 //!HOOK RGB
@@ -75,17 +75,17 @@ vec4 hook() {
         sharpen = clamp(sharpen,center-limit,center+limit);
     }
 
-    // Compression
+    // === COMPRESSION ===
     float l_compr = smoothstep(L_compr_low,L_compr_high,l_center);
     float d_compr = smoothstep(D_compr_low,D_compr_high,1.0-l_center);
     sharpen *= mix(1.0,0.93,l_compr);
     sharpen *= mix(1.0,0.95,d_compr);
 
-    // Contrast scale limit
+    // === CONTRAST SCALE LIMIT ===
     float contrast_scale = clamp(edge/scale_cs,0.0,1.0);
     sharpen *= mix(1.0,1.0-scale_lim,contrast_scale);
 
-    // === MICRO-CONTRAST POLISH ===
+    // === MICRO-CONTRAST POLISH
     sharpen = mix(sharpen,sharpen*1.085,0.24);
 
     // === BLOOM/SPARKLE ===
@@ -94,16 +94,19 @@ vec4 hook() {
     float weights[5] = float[](0.24,0.18,0.10,0.04,0.01);
     for (int i=-4;i<=4;i++) {
         vec2 offset = texel*float(i)*1.1;
-        vec3 sample = HOOKED_tex(uv+offset).rgb;
-        float l = dot(sample,lumaCoeffs());
+        vec3 sample_color = HOOKED_tex(uv+offset).rgb;
+        float l = dot(sample_color,lumaCoeffs());
         float h = smoothstep(0.68,1.0,l);
         float w = weights[abs(i)];
-        bloom += sample*w*h;
+        bloom += sample_color*w*h;
         bloom_total += w*h;
     }
-    bloom /= max(bloom_total,1e-6);
 
-    vec3 glow = mix(sharpen,bloom,glow_intensity);
+    vec3 glow = sharpen;
+    if (bloom_total > 1e-6) {
+        bloom /= bloom_total;
+        glow = mix(sharpen,bloom,glow_intensity);
+    }
 
     // === COLOR GRADING ===
     vec3 graded = glow;
@@ -118,9 +121,9 @@ vec4 hook() {
 
     // === TONE MAP ===
     graded = filmic_hdr_tonecurve(graded);
-    graded = pow(max(graded,0.0),vec3(0.982));
+    graded = pow(max(graded,vec3(0.0)),vec3(0.982));
 
-    // === SPARKLE ENHANCEMENT (microscopic wet-look nudge) ===
+    // ===SPARKLE ENHANCEMENT (Microscopic Wet-Look Nudge) ===
     float highlight = smoothstep(0.85,1.0,l_center);
     float midboost  = smoothstep(0.22,0.78,l_center);
     float texture_boost = smoothstep(0.18,0.40,l_center);
