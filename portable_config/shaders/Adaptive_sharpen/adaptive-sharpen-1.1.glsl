@@ -1,6 +1,6 @@
 // Adaptive Sharpen 1.1
-// The Ultimate - Platinum Reference Standard - Version 8.0
-// 20261221 143035LT — Synced with Depth Reality Boost
+// The Ultimate - Platinum Reference Standard - Version 7.0
+// 20260515 072645LT — Synced with Depth Reality Boost
 // Created for MPV by: Ulysses RS Caballes
 
 //!HOOK OUTPUT
@@ -22,7 +22,7 @@
 
 #define sat(x)          ( clamp(x, 0.0, 1.0) )
 #define dxdy(val)       ( length(fwidth(val)) )
-#define soft_lim(v,s)   ( (s) > 1e-6 ? (sat(abs((v)/(s))*(27.0 + pow((v)/(s), 2.0))/(27.0 + 9.0*pow((v)/(s), 2.0)))*(s)) : 0.0 )
+#define soft_lim(v,s)   ( sat(abs(v/s)*(27.0 + pow(v/s, 2.0))/(27.0 + 9.0*pow(v/s, 2.0)))*s )
 #define wpmean(a,b,w)   ( pow(w*pow(abs(a), pm_p) + abs(1.0-w)*pow(abs(b), pm_p), (1.0/pm_p)) )
 #define get(x,y)        ( HOOKED_texOff(vec2(x, y)).rgb )
 
@@ -57,7 +57,7 @@ vec4 hook() {
         weightsum   += weights[pix]*lowthr;
         lowthrsum   += lowthr/12.0;
     }
-    neg_laplace = weightsum > 1e-6 ? sqrt(max(neg_laplace, 0.0)/weightsum) : luma[0];
+    neg_laplace = sqrt(neg_laplace/weightsum);
 
     float edge = e[0];
     float sharpen_val = curve_height/(curve_height*curveslope*edge+0.625);
